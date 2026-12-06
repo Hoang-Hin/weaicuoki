@@ -13,5 +13,6 @@ if(params.get('view')!=='explorer'){const observer=new MutationObserver(()=>{if(
 await import(chinese?'./assets/index-DWPfIkfs.zh-Hant.js':'./assets/index-DWPfIkfs.js');
 await import(chinese?'./field-notes.zh-Hant.js':'./field-notes.js?v=2');
 addSwitch();
-await import('./story-film.js?v=2');
+await import('./story-film.js?v=3');
+
 

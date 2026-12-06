@@ -15,14 +15,14 @@
     ['Hoàn thành','Hợp thành một tô mì.','Nước dùng nóng được chan lên mì và thịt bò, kết lại cùng rau xanh và hành thơm.']
   ];
   const clamp = n => Math.max(0,Math.min(1,n));
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)'); // Keep user-controlled video enabled; only soften text/transition motion.
   function mount() {
     const section=root.querySelector('#story'), original=section?.querySelector('.tv-story-feature');
     if (!original || section.querySelector('.tv-film')) return !!original;
     const oldTimeline=section.querySelector('.tv-timeline');
     const film=document.createElement('div');
     film.className='tv-film';
-    film.innerHTML='<div class="tv-film-stage"><div class="tv-film-media" aria-hidden="true"></div><div class="tv-film-shade"></div><div class="tv-film-top"><span> TASTEVERSE / 24H </span><span class="tv-film-index"></span></div><div class="tv-film-copy"><div class="tv-film-time"></div><div class="tv-film-kicker"></div><h3></h3><p></p></div><div class="tv-film-bottom"><nav class="tv-film-nav" aria-label="'+(cn?'烹調時間':'Mốc nấu ăn')+'"></nav><div class="tv-film-controls"><span class="tv-film-hint">'+(cn?'上下滑動探索故事':'Cuộn lên xuống để khám phá')+'</span><button class="tv-film-audio" type="button" aria-pressed="false"></button></div></div></div>';
+    film.innerHTML='<div class="tv-film-stage"><div class="tv-film-media" aria-hidden="true"></div><div class="tv-film-shade"></div><div class="tv-film-top"><span> TASTEVERSE / 24H </span><span class="tv-film-index"></span></div><div class="tv-film-copy"><div class="tv-film-time"></div><div class="tv-film-kicker"></div><h3></h3><p></p></div><div class="tv-film-bottom"><nav class="tv-film-nav" aria-label="'+(cn?'烹調時間':'Mốc nấu ăn')+'"></nav><div class="tv-film-controls"><span class="tv-film-hint">'+(cn?'滑動控制影片 · 點選時間播放':'Cuộn để tua · Bấm mốc để phát')+'</span><button class="tv-film-play" type="button"></button><button class="tv-film-audio" type="button" aria-pressed="false"></button></div></div></div>';
     const q=s=>film.querySelector(s), media=q('.tv-film-media'), copy=q('.tv-film-copy');
     const videos=shots.map((name,i)=>{
       const layer=document.createElement('div');layer.className='tv-film-shot';
@@ -34,14 +34,15 @@
     });
     const nav=q('.tv-film-nav'), buttons=chapters.map((c,i)=>{
       const b=document.createElement('button');b.type='button';b.innerHTML='<i></i><b>'+time[i]+'</b><span>'+c[0]+'</span>';
-      b.onclick=()=>{if(reduce.matches){show(i,.65);return}const distance=film.offsetHeight-q('.tv-film-stage').offsetHeight;window.scrollTo({top:window.scrollY+film.getBoundingClientRect().top-parseFloat(getComputedStyle(q('.tv-film-stage')).top)+(i+.55)/4*distance,behavior:'smooth'})};nav.append(b);return b;
+      b.onclick=()=>playChapter(i,true);nav.append(b);return b;
     });
     const audio=q('.tv-film-audio');
     function syncAudio(){const old=original.querySelector('.tv-sound-button');if(!old){audio.hidden=true;return}audio.hidden=false;audio.setAttribute('aria-pressed',old.getAttribute('aria-pressed')||'false');audio.innerHTML=old.innerHTML;}
     audio.onclick=()=>{original.querySelector('.tv-sound-button')?.click();requestAnimationFrame(syncAudio)};
     new MutationObserver(syncAudio).observe(original,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});syncAudio();
     original.hidden=true;if(oldTimeline)oldTimeline.hidden=true;section.classList.add('tv-film-enabled');section.append(film);
-    let current=-1, frame=0;
+    let current=-1, frame=0, manual=null;
+    const playButton=q('.tv-film-play');
     function show(i,t){
       if(i!==current){
         current=i;oldTimeline?.querySelectorAll('button')[i]?.click();const c=chapters[i];q('.tv-film-index').textContent='0'+(i+1)+' / 04';q('.tv-film-time').textContent=time[i];q('.tv-film-kicker').textContent=c[0];q('h3').textContent=c[1];q('.tv-film-copy p').textContent=c[2];
@@ -49,20 +50,59 @@
         videos.forEach((a,j)=>a.layer.classList.toggle('active',i===j));
       }
       const visible=reduce.matches?1:Math.max(.15,clamp((t-.12)/.30)*clamp((1.05-t)/.18));
-      copy.style.opacity=visible;copy.style.transform='translate3d(0,'+((1-visible)*16)+'px,0)';
-      const item=videos[i];if(!reduce.matches){[i,i+1].forEach(j=>{const v=videos[j]?.v;if(v&&!v.src){v.src=v.dataset.src;v.preload='auto';v.load()}});const v=item.v;if(Number.isFinite(v.duration)&&v.duration>0){const target=clamp(t)*Math.max(0,v.duration-.05);if(!v.seeking&&Math.abs(v.currentTime-target)>.045)v.currentTime=target;}}
+      copy.style.opacity=visible;copy.style.transform=reduce.matches?'none':'translate3d(0,'+((1-visible)*16)+'px,0)';
+      [i,i+1,i-1].forEach(load);
+      const v=videos[i].v;
+      if(!manual && Number.isFinite(v.duration)&&v.duration>0){
+        const target=clamp(t)*Math.max(0,v.duration-.05);
+        if(!v.seeking&&Math.abs(v.currentTime-target)>.045)v.currentTime=target;
+      }
       nav.style.setProperty('--film-progress',((i+t)/4*100)+'%');
+      setPlayLabel();
     }
-    function update(){frame=0;if(reduce.matches){if(current<0)show(0,.65);return}const stage=q('.tv-film-stage'), rect=film.getBoundingClientRect(), distance=film.offsetHeight-stage.offsetHeight;
+    function load(i){const v=videos[i]?.v;if(v&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto';v.load()}}
+    function setPlayLabel(){
+      const playing=manual && !videos[manual.i].v.paused;
+      playButton.textContent=playing?(cn?'Ⅱ 暫停':'Ⅱ Tạm dừng'):(cn?'▶  播放影片':'▶  Phát video');
+      playButton.setAttribute('aria-pressed',String(!!playing));
+    }
+    function stopManual(){if(manual){videos[manual.i].v.pause();manual=null;setPlayLabel()}}
+    function playChapter(i,fromStart){
+      if(i<0)i=0;
+      const stage=q('.tv-film-stage'), distance=film.offsetHeight-stage.offsetHeight;
+      stopManual();load(i);
+      if(fromStart){
+        const target=window.scrollY+film.getBoundingClientRect().top-parseFloat(getComputedStyle(stage).top)+(i/4)*distance+1;
+        window.scrollTo({top:target,behavior:'instant'});
+      }
+      const v=videos[i].v;
+      manual={i,y:window.scrollY};
+      if(fromStart || v.ended){try{v.currentTime=0}catch{}}
+      show(i,fromStart?0:(v.currentTime/(v.duration||1)));
+      v.play().catch(()=>{if(manual?.i===i)setPlayLabel()});
+      setPlayLabel();
+    }
+    playButton.onclick=()=>{
+      if(manual && !videos[manual.i].v.paused){videos[manual.i].v.pause();setPlayLabel();return;}
+      playChapter(current,false);
+    };
+    videos.forEach(({v},i)=>{
+      v.addEventListener('timeupdate',()=>{if(manual?.i===i)show(i,clamp(v.currentTime/(v.duration||1)))});
+      ['play','pause','ended'].forEach(name=>v.addEventListener(name,setPlayLabel));
+    });
+    function update(){
+      frame=0;const stage=q('.tv-film-stage'), rect=film.getBoundingClientRect(), distance=film.offsetHeight-stage.offsetHeight;
+      if(manual){if(Math.abs(window.scrollY-manual.y)<2){setPlayLabel();return}stopManual();}
       if(rect.bottom<0||rect.top>innerHeight*1.2)return;
       const p=clamp((parseFloat(getComputedStyle(stage).top)-rect.top)/Math.max(1,distance))*4;
       const i=Math.min(3,Math.floor(p));show(i,p-i);
     }
     function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});reduce.addEventListener?.('change',()=>{current=-1;schedule()});
-    if(reduce.matches)show(0,.65);schedule();return true;
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});reduce.addEventListener?.('change',schedule);
+    schedule();return true;
   }
   const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});observer.observe(root,{childList:true,subtree:true});if(mount())observer.disconnect();
 })();
+
 
 
