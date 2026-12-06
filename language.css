@@ -10,3 +10,79 @@ html[lang="zh-Hant"] .tv-site :is(.field-card-text,.field-detail-copy,.field-cit
 .tv-language{background:#1d1914;color:#f4e9d8;border:1px solid #79553c;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:33px;padding:5px 10px;font:600 12px/1.2 "Be Vietnam Pro","Microsoft JhengHei","PingFang TC",sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s}.tv-language:hover,.tv-language:focus-visible{border-color:#f08d60;background:#3e2a1e}.tv-language svg{width:17px;height:17px;flex:none}.tv-language:focus-visible{outline:2px solid #f08d60;outline-offset:3px}
 @media(max-width:560px){.tv-language{padding:5px 7px;gap:4px}.tv-language svg{width:15px;height:15px}.field-quick span{display:none}.tv-language .locale-long{display:none}.tv-header-actions{gap:5px!important}}
 @media(max-width:360px){.tv-language svg{display:none}.tv-language{font-size:11px;padding:5px 6px}}
+
+/* 中文專屬排版 — 臺灣楷書標題、細緻字距與獨立的閱讀節奏。
+   Fonts are local WOFF2 subsets, so no third-party requests are required at runtime.
+   See assets/fonts/OFL-*.txt for license and attribution. */
+@font-face{font-family:"TasteVerse Iansui";src:url("./assets/fonts/iansui-tv.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"TasteVerse Noto TC";src:url("./assets/fonts/noto-tc-tv.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+html[lang="zh-Hant"] .tv-site{
+  --tv-font:"TasteVerse Noto TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --tv-serif:"TasteVerse Iansui","Iansui","Kaiti TC","DFKai-SB","Noto Serif TC",serif;
+  --tv-hand:var(--tv-serif);
+  line-height:1.85;letter-spacing:.025em;word-break:normal;line-break:strict
+}
+html[lang="zh-Hant"] .tv-site :is(h1,h2,h3,h4){letter-spacing:.035em;line-height:1.24;font-synthesis:none}
+html[lang="zh-Hant"] .tv-site :is(h1,h2){font-family:var(--tv-hand);font-weight:400;font-variant-east-asian:traditional;line-height:1.22;text-wrap:balance}
+html[lang="zh-Hant"] .tv-site :is(h1,h2) em{font-family:var(--tv-hand);font-style:normal;font-weight:400;letter-spacing:inherit}
+html[lang="zh-Hant"] .tv-site :is(p,li,dd){line-height:1.88;letter-spacing:.035em}
+html[lang="zh-Hant"] .tv-site .tv-brand{font-family:"Be Vietnam Pro",Arial,sans-serif;letter-spacing:-.085em}
+html[lang="zh-Hant"] .tv-site .tv-seal{font-family:var(--tv-hand);font-weight:400}
+html[lang="zh-Hant"] .tv-site .tv-kicker{font-size:11px;letter-spacing:.15em}
+html[lang="zh-Hant"] .tv-site .tv-kicker>span{font-family:var(--tv-hand);font-size:15px;letter-spacing:.08em;color:#e9b089}
+html[lang="zh-Hant"] .tv-site .tv-video-copy h1,html[lang="zh-Hant"] .tv-site .tv-hero h1{
+  font-size:clamp(46px,6.2vw,104px);line-height:1.17;margin:22px 0 24px;letter-spacing:.04em
+}
+html[lang="zh-Hant"] .tv-site .tv-video-copy h1 em,html[lang="zh-Hant"] .tv-site .tv-hero h1 em{font-size:1em}
+html[lang="zh-Hant"] .tv-site .tv-video-copy h2,html[lang="zh-Hant"] .tv-site .tv-ingredient-copy h2{
+  font-size:clamp(33px,4.5vw,72px);line-height:1.24;letter-spacing:.065em;margin:18px 0
+}
+html[lang="zh-Hant"] .tv-site .tv-video-copy h2 em{font-size:1em}
+html[lang="zh-Hant"] .tv-site :is(.tv-video-copy p,.tv-hero-content p){font-size:clamp(15px,1.18vw,18px);max-width:26em;line-height:1.95;color:#d8cbbd}
+html[lang="zh-Hant"] .tv-site .tv-section-heading{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,4vw,60px)}
+html[lang="zh-Hant"] .tv-site .tv-section-heading h2{font-size:clamp(40px,5.6vw,86px);line-height:1.25}
+html[lang="zh-Hant"] .tv-site .tv-section-heading>p{max-width:28em;font-size:16px;line-height:1.9}
+html[lang="zh-Hant"] .tv-site .tv-story-text>span{font-family:var(--tv-hand);font-size:26px;letter-spacing:.12em}
+html[lang="zh-Hant"] .tv-site .tv-story-text h3{font-family:var(--tv-hand);font-weight:400;font-size:clamp(28px,3.1vw,46px);line-height:1.34;margin:12px 0 18px;letter-spacing:.065em}
+html[lang="zh-Hant"] .tv-site .tv-story-text p{font-size:15px;line-height:1.95}
+html[lang="zh-Hant"] .tv-site .lab-menu .lab-heading h2{font-size:clamp(32px,4vw,65px);letter-spacing:.065em;line-height:1.25}
+html[lang="zh-Hant"] .tv-site .lab-stage-title h3{font-family:var(--tv-hand);font-weight:400;letter-spacing:.055em;line-height:1.3}
+html[lang="zh-Hant"] .tv-site .lab-catalogue-head h3{font-weight:600;letter-spacing:.06em}
+html[lang="zh-Hant"] .tv-site :is(.lab-filters button,.lab-tabs button,.lab-add,.lab-dish-name,.lab-ingredient span){letter-spacing:.035em}
+html[lang="zh-Hant"] .tv-site .lab-drag-ghost{font-family:var(--tv-font)}
+html[lang="zh-Hant"] .tv-site .tv-outro>div>p{font-family:var(--tv-hand);font-size:clamp(32px,4vw,54px);letter-spacing:.1em}
+html[lang="zh-Hant"] .tv-site .tv-outro h2,html[lang="zh-Hant"] .tv-site .tv-outro h2 em{font-family:Cambria,Georgia,serif;letter-spacing:-.035em;font-style:normal}
+html[lang="zh-Hant"] .tv-site .tv-header nav a{font-size:14px;letter-spacing:.08em}
+html[lang="zh-Hant"] .tv-site .tv-language,html[lang="zh-Hant"] .tv-site .field-quick{font-family:var(--tv-font)}
+html[lang="zh-Hant"] .tv-field .field-heading{max-width:800px;border-left:1px solid #aa79534d;padding-left:clamp(18px,3.2vw,46px)}
+html[lang="zh-Hant"] .tv-field .field-heading h2{font-family:var(--tv-hand);font-size:clamp(39px,6.5vw,88px);line-height:1.24;letter-spacing:.065em;font-weight:400;margin:16px 0 24px;text-wrap:balance}
+html[lang="zh-Hant"] .tv-field .field-heading h2 em{font-family:inherit;font-style:normal;letter-spacing:inherit;color:#e5ad70}
+html[lang="zh-Hant"] .tv-field .field-kicker b{font-family:var(--tv-hand);font-weight:400;font-size:16px;letter-spacing:.12em}
+html[lang="zh-Hant"] .tv-field .field-heading p{max-width:35em;font-size:16px;line-height:1.95}
+html[lang="zh-Hant"] .tv-field .field-heading-small h3{font-family:var(--tv-hand);font-size:clamp(30px,4.3vw,54px);letter-spacing:.09em;line-height:1.28}
+html[lang="zh-Hant"] .tv-field :is(.field-card-text h4,.field-city h4,.field-question h4,.field-detail-copy h3){font-family:var(--tv-hand);font-weight:400;letter-spacing:.06em;line-height:1.35}
+html[lang="zh-Hant"] .tv-field .field-card-text h4{font-size:clamp(22px,2.2vw,29px);margin:6px 0 10px}
+html[lang="zh-Hant"] .tv-field .field-card-text p{font-size:13px;line-height:1.6}
+html[lang="zh-Hant"] .tv-field :is(.field-detail-copy p,.field-detail-copy dd,.field-city p,.field-feedback){font-size:15px;line-height:1.9}
+html[lang="zh-Hant"] .tv-field .field-detail-copy dt{font-size:13px;letter-spacing:.075em}
+html[lang="zh-Hant"] .tv-field .field-card .field-card-open{line-height:1.6}
+html[lang="zh-Hant"] .tv-field :is(.field-tabs,.field-controls,.field-filters) button{letter-spacing:.055em;min-height:40px}
+html[lang="zh-Hant"] .tv-field .field-score{font-family:Cambria,Georgia,serif;letter-spacing:.015em}
+@media(max-width:900px){
+ html[lang="zh-Hant"] .tv-site .tv-section-heading{grid-template-columns:1fr;gap:16px}
+ html[lang="zh-Hant"] .tv-site .tv-video-copy h1,html[lang="zh-Hant"] .tv-site .tv-hero h1{font-size:clamp(38px,8.5vw,66px);margin:12px 0 14px}
+ html[lang="zh-Hant"] .tv-site .tv-video-copy h2{font-size:clamp(31px,6.8vw,50px);margin:10px 0}
+ html[lang="zh-Hant"] .tv-site .tv-video-copy p{font-size:14px;line-height:1.8;max-width:24em}
+ html[lang="zh-Hant"] .tv-site .tv-scroll-cue{margin-top:18px}
+}
+@media(max-width:480px){
+ html[lang="zh-Hant"] .tv-site .tv-video-copy h1,html[lang="zh-Hant"] .tv-site .tv-hero h1{font-size:clamp(33px,9vw,46px);line-height:1.19}
+ html[lang="zh-Hant"] .tv-site .tv-video-copy h2,html[lang="zh-Hant"] .tv-site .tv-ingredient-copy h2{font-size:clamp(27px,7vw,36px);line-height:1.2}
+ html[lang="zh-Hant"] .tv-site .tv-video-copy p{font-size:13px;line-height:1.7;max-width:24em}
+ html[lang="zh-Hant"] .tv-site .tv-kicker>span{font-size:13px}
+ html[lang="zh-Hant"] .tv-field .field-heading{padding-left:15px}
+ html[lang="zh-Hant"] .tv-field .field-heading h2{font-size:clamp(29px,8vw,42px);letter-spacing:.04em;line-height:1.32}
+ html[lang="zh-Hant"] .tv-field .field-heading p{font-size:14px;line-height:1.95}
+ html[lang="zh-Hant"] .tv-field .field-card-text h4{font-size:20px;letter-spacing:.03em}
+ html[lang="zh-Hant"] .tv-field .field-card-text p{font-size:11px}
+}
