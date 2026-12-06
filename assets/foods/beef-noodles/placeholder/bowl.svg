@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200"><defs>
+<linearGradient id="bowl-b" x1="0" x2="1"><stop offset="0" stop-color="#2E1E17"/><stop offset=".32" stop-color="#6A4434"/><stop offset=".55" stop-color="#6A4434"/><stop offset="1" stop-color="#2E1E17"/></linearGradient>
+<radialGradient id="bowl-i" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#5A3C2E"/><stop offset="1" stop-color="#2A1A13"/></radialGradient>
+</defs>
+<ellipse cx="600" cy="902" rx="158" ry="28" fill="#2E1E17"/>
+<path d="M194 560 C 204 772 380 902 600 902 C 820 902 996 772 1006 560 Z" fill="url(#bowl-b)"/>
+<path d="M222 640 C 290 770 430 842 600 842 C 770 842 910 770 978 640" fill="none" stroke="#DC9B4D" stroke-width="12" opacity=".85"/>
+<path d="M240 690 C 310 790 440 858 600 858 C 760 858 890 790 960 690" fill="none" stroke="#F8EBDD" stroke-width="5" opacity=".7"/>
+<path d="M250 610 C 262 720 330 800 420 850" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".18"/>
+<ellipse cx="600" cy="560" rx="406" ry="134" fill="#6A4434"/>
+<ellipse cx="600" cy="566" rx="386" ry="120" fill="url(#bowl-i)"/></svg>
