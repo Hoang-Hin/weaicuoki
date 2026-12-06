@@ -28,3 +28,9 @@ html[lang="zh-Hant"] .tv-film-copy p{font-family:var(--tv-font),sans-serif;line-
 @media(max-width:720px){.tv-film{height:340vh}.tv-film-stage{top:64px;height:calc(100svh - 78px);min-height:315px}.tv-film-shade{background:linear-gradient(0deg,#100d0bf5 0%,#100d0bd0 28%,#100d0b33 66%,#100d0b7d 100%)}.tv-film-copy{left:6%;bottom:25%;width:88%}.tv-film-time{font-size:clamp(36px,11vw,68px);margin-bottom:8px}.tv-film-copy h3{font-size:clamp(26px,7vw,44px);margin-bottom:8px}.tv-film-copy p{font-size:13px;line-height:1.55}.tv-film-kicker{font-size:12px;margin-bottom:5px}.tv-film-nav button span{font-size:10px}.tv-film-top{top:3%}.tv-film-controls{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.tv-film{height:auto}.tv-film-stage{position:relative;top:0;height:620px;max-height:85vh}.tv-film-shot{transition:none}.tv-film-copy{will-change:auto}}
 
+/* Preserve the composition of each 16:9 clip on narrow portrait phones. */
+@media(max-width:480px) and (min-height:500px){
+  .tv-film-shot video,.tv-film-shot img{height:56%;object-fit:contain;object-position:center center;background:#100e0b}
+  .tv-film-shade{background:linear-gradient(0deg,#100e0b 0%,#100e0b 44%,#100e0b80 51%,transparent 66%,#100e0b45 100%)}
+  .tv-film-copy{bottom:22%}
+}

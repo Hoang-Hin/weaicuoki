@@ -26,8 +26,8 @@
     const q=s=>film.querySelector(s), media=q('.tv-film-media'), copy=q('.tv-film-copy');
     const videos=shots.map((name,i)=>{
       const layer=document.createElement('div');layer.className='tv-film-shot';
-      const img=document.createElement('img');img.src='./assets/editorial/'+name+'.webp';img.alt='';
-      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';v.poster=img.src;v.dataset.src='./assets/story/'+name+'.mp4';v.setAttribute('aria-hidden','true');
+      const img=document.createElement('img');img.src='./assets/story/'+name+'.webp?v=2';img.alt='';
+      const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='none';v.poster=img.src;v.dataset.src='./assets/story/'+name+'.mp4?v=2';v.setAttribute('aria-hidden','true');
       v.addEventListener('loadeddata',()=>{v.classList.add('ready');schedule()});
       v.addEventListener('seeked',()=>schedule());layer.append(img,v);media.append(layer);
       return {v,layer};
@@ -64,4 +64,5 @@
   }
   const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});observer.observe(root,{childList:true,subtree:true});if(mount())observer.disconnect();
 })();
+
 
