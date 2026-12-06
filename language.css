@@ -1,0 +1,12 @@
+/* Locale-aware typography: full Vietnamese glyph coverage; Traditional Chinese system fallbacks. */
+.tv-site{--tv-font:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;--tv-serif:Cambria,Georgia,"Times New Roman",serif}
+.tv-field .field-heading h2,.tv-field .field-heading-small h3,.tv-field .field-card-text h4,.tv-field .field-city h4,.tv-field .field-question h4,.tv-field .field-detail-copy h3,.tv-field .field-score{font-family:Cambria,Georgia,"Times New Roman",serif}
+.tv-site :is(h1,h2,h3,h4,p,button,a,span){font-synthesis:style weight}
+html[lang="zh-Hant"] .tv-site{--tv-font:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;--tv-serif:"Noto Serif TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;line-break:strict}
+html[lang="zh-Hant"] .tv-site :is(h1,h2,h3,h4){letter-spacing:.01em;word-break:normal;overflow-wrap:normal}
+html[lang="zh-Hant"] .tv-site :is(h1,h2,h3,h4) em{font-style:normal}
+html[lang="zh-Hant"] .tv-field :is(.field-heading h2,.field-heading-small h3,.field-card-text h4,.field-city h4,.field-question h4,.field-detail-copy h3,.field-score){font-family:var(--tv-serif)}
+html[lang="zh-Hant"] .tv-site :is(.field-card-text,.field-detail-copy,.field-city,.field-question){line-height:1.65}
+.tv-language{background:#1d1914;color:#f4e9d8;border:1px solid #79553c;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:33px;padding:5px 10px;font:600 12px/1.2 "Be Vietnam Pro","Microsoft JhengHei","PingFang TC",sans-serif;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s}.tv-language:hover,.tv-language:focus-visible{border-color:#f08d60;background:#3e2a1e}.tv-language svg{width:17px;height:17px;flex:none}.tv-language:focus-visible{outline:2px solid #f08d60;outline-offset:3px}
+@media(max-width:560px){.tv-language{padding:5px 7px;gap:4px}.tv-language svg{width:15px;height:15px}.field-quick span{display:none}.tv-language .locale-long{display:none}.tv-header-actions{gap:5px!important}}
+@media(max-width:360px){.tv-language svg{display:none}.tv-language{font-size:11px;padding:5px 6px}}
