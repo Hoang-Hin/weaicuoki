@@ -17,7 +17,7 @@ html[lang="zh-Hant"] .tv-film-copy h3{font-family:var(--tv-hand),serif;font-weig
 html[lang="zh-Hant"] .tv-film-copy p{font-family:var(--tv-font),sans-serif;line-height:1.8;letter-spacing:.02em;max-width:22em}
 .tv-film-bottom{position:absolute;bottom:3%;left:6%;right:6%}
 .tv-film-nav{display:grid;grid-template-columns:repeat(4,1fr);position:relative;border-top:1px solid #f3e1d15b}
-.tv-film-nav:before{content:"";position:absolute;top:-1px;left:0;height:2px;width:var(--film-progress,0%);background:#f29164;pointer-events:none}
+.tv-film-nav:before{content:"";position:absolute;top:-1px;left:0;height:2px;width:100%;transform:scaleX(var(--film-progress,0));transform-origin:left center;background:#f29164;pointer-events:none}
 .tv-film-nav button{border:0;background:none;color:#e2d3c8;text-align:left;display:grid;gap:5px;padding:12px 4px 4px 0;position:relative;cursor:pointer}
 .tv-film-nav button i{position:absolute;top:-4px;left:0;width:8px;height:8px;border-radius:50%;background:#afa096}.tv-film-nav button[aria-current="step"] i{background:#ff9569;box-shadow:0 0 0 5px #ff956933}
 .tv-film-nav button b{font:500 clamp(17px,2.5vw,28px)/1.1 system-ui,sans-serif}.tv-film-nav button span{font-size:12px}
@@ -44,3 +44,7 @@ html[lang="zh-Hant"] .tv-film-copy p{font-family:var(--tv-font),sans-serif;line-
 .tv-film-play:hover,.tv-film-play:focus-visible{background:#61301f;outline:1px solid #ffbe9a}
 @media(max-width:900px){.tv-story.tv-film-enabled>.tv-section-heading{width:calc(100% - 72px)}}
 @media(max-width:720px){.tv-story.tv-film-enabled>.tv-section-heading{width:calc(100% - 36px)}.tv-film-enabled>.tv-film{height:500svh}.tv-film-controls{gap:8px;flex-wrap:wrap}.tv-film-hint{flex-basis:100%;order:3}.tv-film-copy{bottom:27%}}
+
+/* Keep compositing and render work local to the visible media. */
+.tv-film-shot{contain:paint;transition:opacity .18s ease}.lab-explore .lab-shot{animation:none}.lab-explore .lab-media-frame{contain:layout paint}.lab-dish-row{animation-duration:.15s!important}
+

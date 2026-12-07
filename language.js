@@ -10,9 +10,10 @@ try{const cart=JSON.parse(localStorage.getItem('tv-tour-cart')||'[]');if(Array.i
 const root=document.getElementById('root');
 function addSwitch(){const actions=root.querySelector('.tv-header-actions');if(!actions)return false;if(actions.querySelector('.tv-language'))return true;const u=new URL(location.href);u.searchParams.set('lang',chinese?'vi':'zh-Hant');const a=document.createElement('a');a.href=u.href;a.className='tv-language';a.hreflang=chinese?'vi':'zh-Hant';a.lang=chinese?'vi':'zh-Hant';a.title=chinese?'切換至越南文':'Chuyển sang tiếng Trung phồn thể';a.setAttribute('aria-label',a.title);a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span>'+(chinese?'VI':'繁中')+'</span>';actions.prepend(a);return true}
 if(params.get('view')!=='explorer'){const observer=new MutationObserver(()=>{if(addSwitch())observer.disconnect()});observer.observe(root,{subtree:true,childList:true});}
-await import(chinese?'./assets/index-DWPfIkfs.zh-Hant.js':'./assets/index-DWPfIkfs.js');
+await import(chinese?'./assets/index-DWPfIkfs.zh-Hant.js?v=5':'./assets/index-DWPfIkfs.js?v=5');
 await import(chinese?'./field-notes.zh-Hant.js':'./field-notes.js?v=2');
 addSwitch();
-await import('./story-film.js?v=3');
+await import('./story-film.js?v=4');
+
 
 

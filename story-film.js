@@ -41,7 +41,7 @@
     audio.onclick=()=>{original.querySelector('.tv-sound-button')?.click();requestAnimationFrame(syncAudio)};
     new MutationObserver(syncAudio).observe(original,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});syncAudio();
     original.hidden=true;if(oldTimeline)oldTimeline.hidden=true;section.classList.add('tv-film-enabled');section.append(film);
-    let current=-1, frame=0, manual=null;
+    let current=-1, frame=0, manual=null, lastSeek=0, lastProgress=-1, lastLabel="";
     const playButton=q('.tv-film-play');
     function show(i,t){
       if(i!==current){
@@ -51,19 +51,19 @@
       }
       const visible=reduce.matches?1:Math.max(.15,clamp((t-.12)/.30)*clamp((1.05-t)/.18));
       copy.style.opacity=visible;copy.style.transform=reduce.matches?'none':'translate3d(0,'+((1-visible)*16)+'px,0)';
-      [i,i+1,i-1].forEach(load);
+      load(i);load(i+1);
       const v=videos[i].v;
       if(!manual && Number.isFinite(v.duration)&&v.duration>0){
         const target=clamp(t)*Math.max(0,v.duration-.05);
-        if(!v.seeking&&Math.abs(v.currentTime-target)>.045)v.currentTime=target;
+        if(!v.seeking&&Math.abs(v.currentTime-target)>.075&&performance.now()-lastSeek>=65){lastSeek=performance.now();v.currentTime=target;}
       }
-      nav.style.setProperty('--film-progress',((i+t)/4*100)+'%');
+      const progress=Math.round((i+t)*250)/1000;if(progress!==lastProgress){lastProgress=progress;nav.style.setProperty('--film-progress',String(progress));}
       setPlayLabel();
     }
     function load(i){const v=videos[i]?.v;if(v&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto';v.load()}}
     function setPlayLabel(){
       const playing=manual && !videos[manual.i].v.paused;
-      playButton.textContent=playing?(cn?'Ⅱ 暫停':'Ⅱ Tạm dừng'):(cn?'▶  播放影片':'▶  Phát video');
+      const label=playing?(cn?'Ⅱ 暫停':'Ⅱ Tạm dừng'):(cn?'▶  播放影片':'▶  Phát video');if(label===lastLabel)return;lastLabel=label;playButton.textContent=label;
       playButton.setAttribute('aria-pressed',String(!!playing));
     }
     function stopManual(){if(manual){videos[manual.i].v.pause();manual=null;setPlayLabel()}}
@@ -98,11 +98,12 @@
       const i=Math.min(3,Math.floor(p));show(i,p-i);
     }
     function schedule(){if(!frame)frame=requestAnimationFrame(update)}
-    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule,{passive:true});reduce.addEventListener?.('change',schedule);
+    let idle=0;addEventListener('scroll',()=>{schedule();clearTimeout(idle);idle=setTimeout(()=>{lastSeek=0;schedule()},100)},{passive:true});addEventListener('resize',schedule,{passive:true});reduce.addEventListener?.('change',schedule);
     schedule();return true;
   }
   const observer=new MutationObserver(()=>{if(mount())observer.disconnect()});observer.observe(root,{childList:true,subtree:true});if(mount())observer.disconnect();
 })();
+
 
 
 
