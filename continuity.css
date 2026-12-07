@@ -1,0 +1,23 @@
+/* TasteVerse — Global Continuity Layer: shared motion tokens + Lenis base styles. */
+:root{
+  --ease-cinematic:cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth:cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bridge:0.8s var(--ease-cinematic);
+}
+
+/* Lenis 1.3 base (lenis/dist/lenis.css) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+
+/* Lenis owns the easing; native CSS smooth-scroll would double-animate. */
+html.lenis,html.lenis.tv-document{scroll-behavior:auto!important}
+
+/* Keep modal content scrollable while the page inertia is paused. */
+.lenis dialog,.lenis .tv-cart-items{overscroll-behavior:contain}
+
+@media (prefers-reduced-motion:reduce){
+  :root{--transition-bridge:0.01ms linear}
+}

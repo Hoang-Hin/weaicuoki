@@ -14,5 +14,7 @@ await import(chinese?'./assets/index-DWPfIkfs.zh-Hant.js':'./assets/index-DWPfIk
 await import(chinese?'./field-notes.zh-Hant.js':'./field-notes.js?v=2');
 addSwitch();
 await import('./story-film.js?v=3');
+await import('./assets/vendor/lenis-1.3.30.min.js');
+await import('./continuity.js?v=1');
 
 
